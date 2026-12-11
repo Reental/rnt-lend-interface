@@ -218,6 +218,10 @@ msgid "Sorry, we couldn't find the page you were looking for."
 msgstr "Lo sentimos, no hemos podido encontrar la página que estabas buscando."
 
 #: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "Provide liquidity"
+msgstr "Aportar liquidez"
+
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
 msgid "Select all matchable positions"
 msgstr "Seleccionar todas las posiciones emparejables"
 
@@ -272,6 +276,10 @@ msgstr "Aprueba tus tokens"
 #: src/modules/history/HistoryTopPanel.tsx
 msgid "Transaction history"
 msgstr "Historial de transacciones"
+
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "You pay ({0})"
+msgstr "Pagas ({0})"
 
 #: src/components/transactions/LiquidityMandate/ArmActions.tsx
 msgid "Approving {symbol}..."
@@ -337,10 +345,6 @@ msgstr "Establecer límite"
 #: src/modules/markets/MarketAssetsListMobileItem.tsx
 msgid "View details"
 msgstr "Ver detalles"
-
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "The router is not permitted to hold {0}, and seized collateral passes through it before reaching any recipient. Every liquidation of this collateral will revert until Reental whitelists the router on the token's control contract, whatever the providers below show."
-msgstr "El router no tiene permiso para mantener {0}, y la garantía incautada pasa por él antes de llegar a cualquier destinatario. Toda liquidación de esta garantía fallará hasta que Reental añada el router a la lista blanca en el contrato de control del token, independientemente de lo que muestren los proveedores de abajo."
 
 #: src/layouts/MoreMenu.tsx
 msgid "More"
@@ -496,10 +500,6 @@ msgstr "Límite actual"
 #: src/modules/liquidations/LiquidationsSetup.tsx
 msgid "Any collateral, one shared budget"
 msgstr "Cualquier garantía, un presupuesto común"
-
-#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
-msgid "No backstop deposits accept this pair yet, so nothing can be matched."
-msgstr "Ningún depósito de respaldo acepta este par todavía, así que no se puede emparejar nada."
 
 #: src/modules/governance/proposal/VotingResults.tsx
 msgid "Voting results"
@@ -751,10 +751,6 @@ msgstr "APR"
 msgid "Total"
 msgstr "Total"
 
-#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
-msgid "Backstop for this pair"
-msgstr "Respaldo para este par"
-
 #: src/modules/governance/proposal/ProposalLifecycle.tsx
 msgid "{stepName}"
 msgstr "{stepName}"
@@ -876,6 +872,10 @@ msgstr "Todas las propuestas"
 msgid "Collateral mode"
 msgstr "Modo de garantía"
 
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "Protocol bonus cut"
+msgstr "Parte de la bonificación para el protocolo"
+
 #: src/components/transactions/FlowCommons/Success.tsx
 msgid "Add to wallet"
 msgstr "Añadir a la cartera"
@@ -950,10 +950,6 @@ msgstr "Garantía extra que el liquidador incauta además de la deuda que paga. 
 msgid "Borrowing is currently unavailable for {0}."
 msgstr "Tomar prestado no está disponible actualmente para {0}."
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "No {debtSymbol} approved to the router — armed on a different asset."
-msgstr "No hay {debtSymbol} aprobado para el router: está activado con otro activo."
-
 #: src/modules/reserve-overview/ReserveTopDetails.tsx
 msgid "Reserve Size"
 msgstr "Tamaño de la reserva"
@@ -962,10 +958,6 @@ msgstr "Tamaño de la reserva"
 #: src/components/transactions/UnStake/UnStakeModalContent.tsx
 msgid "Staking balance"
 msgstr "Balance stakeado"
-
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "Skipped"
-msgstr "Omitido"
 
 #: src/modules/governance/proposal/VotingResults.tsx
 msgid "Quorum"
@@ -1007,10 +999,6 @@ msgstr "Bridge vía CCIP"
 #: src/modules/liquidations/LiquidationsSetup.tsx
 msgid "Confirm & activate"
 msgstr "Confirmar y activar"
-
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "Why providers are not funding this pair"
-msgstr "Por qué los proveedores no financian este par"
 
 #: src/modules/dashboard/lists/ListBottomText.tsx
 msgid "Since this is a test network, you can get any of the assets if you have ETH on your wallet"
@@ -1166,10 +1154,6 @@ msgstr "Balance de GHO"
 msgid "Techpaper"
 msgstr "Documento técnico"
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "Holds no {debtSymbol} deposit to draw on."
-msgstr "No tiene depósito de {debtSymbol} del que disponer."
-
 #: src/components/transactions/Switch/SwitchTxSuccessView.tsx
 msgid "You've successfully submitted an order."
 msgstr "Has enviado la orden correctamente."
@@ -1186,7 +1170,6 @@ msgid "Bridge transaction sent."
 msgstr "Transacción de bridge enviada."
 
 #: src/libs/reental/sharedRouter/useMandateActivity.ts
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
 msgid "Not registered"
 msgstr "No registrado"
 
@@ -1320,6 +1303,10 @@ msgstr "Mostrando {0}–{1} de {2}"
 #: src/modules/bridge/BridgeForm.tsx
 msgid "Confirm the bridge in your wallet..."
 msgstr "Confirma el bridge en tu wallet..."
+
+#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
+msgid "The router is not permitted to hold {0}, and seized collateral passes through it before reaching any recipient. Every liquidation of this collateral will revert until Reental whitelists the router on the token's control contract."
+msgstr "El router no tiene permiso para mantener {0}, y el colateral incautado pasa por él antes de llegar a cualquier destinatario. Todas las liquidaciones de este colateral fallarán hasta que Reental añada el router a la lista blanca del contrato de control del token."
 
 #: src/modules/analytics/PositionsList.tsx
 msgid "Position data could not be loaded."
@@ -1560,6 +1547,10 @@ msgstr "Este activo no se puede migrar al mercado v3 de {marketName}, ya que el 
 #: src/components/transactions/Warnings/SupplyCapWarning.tsx
 msgid "Maximum amount available to supply is limited because protocol supply cap is at {0}%."
 msgstr "La cantidad máxima disponible para suministrar está limitada porque el límite de suministro del protocolo está al {0}%."
+
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "HF {0}"
+msgstr "FS {0}"
 
 #: src/modules/liquidations/LiquidationsPositionOverview.tsx
 #: src/modules/liquidations/LiquidationsSetup.tsx
@@ -1921,10 +1912,6 @@ msgstr "Elegible para incentivos a través de Merkl."
 msgid "Emode"
 msgstr "Modo E"
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "Budget {0} · Approved {1} · Deposit {2} {3}"
-msgstr "Presupuesto {0} · Aprobado {1} · Depósito {2} {3}"
-
 #: src/modules/history/actions/ActionDetails.tsx
 #: src/modules/history/actions/ActionDetails.tsx
 msgid "Expired"
@@ -1941,6 +1928,10 @@ msgstr "Tip: Intenta aumentar el deslizamiento o reduce la cantidad de entrada"
 #: src/modules/liquidations/LiquidationsPositionOverview.tsx
 msgid "Your recipient is not whitelisted for {0}. Budgets on those assets are accepted but never filled."
 msgstr "Tu destinatario no está en la lista blanca de {0}. Los presupuestos en esos activos se aceptan pero nunca se ejecutan."
+
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "Approaching liquidation"
+msgstr "Cerca de liquidación"
 
 #: src/components/transactions/Liquidate/LiquidateModalContent.tsx
 msgid "Liquidated"
@@ -1971,10 +1962,6 @@ msgstr "vista de stakeo"
 #: src/ui-config/menu-items/index.tsx
 msgid "Markets"
 msgstr "Mercados"
-
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "The provider has paused participation."
-msgstr "El proveedor ha pausado su participación."
 
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsList.tsx
 #: src/modules/dashboard/lists/BorrowAssetsList/BorrowAssetsListMobileItem.tsx
@@ -2130,10 +2117,6 @@ msgstr "Resumen de la propuesta"
 msgid "Protocol debt ceiling is at 100% for this asset. Futher borrowing against this asset is unavailable."
 msgstr "El límite de deuda del protocolo está al 100% para este activo. No es posible tomar más prestado usando este activo como garantía."
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "Its per-liquidation limit on {debtSymbol} leaves nothing available."
-msgstr "Su límite por liquidación en {debtSymbol} no deja nada disponible."
-
 #: src/components/AssetCategoryMultiselect.tsx
 #: src/modules/history/HistoryFilterMenu.tsx
 msgid "Reset"
@@ -2213,6 +2196,10 @@ msgstr "Por favor conecta tu cartera para ver el historial de transacciones."
 msgid "Votes"
 msgstr "Votos"
 
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "You keep ({0})"
+msgstr "Te quedas ({0})"
+
 #: src/layouts/AppHeader.tsx
 msgid "Disable fork"
 msgstr "Deshabilitar fork"
@@ -2241,10 +2228,6 @@ msgstr "Activar"
 msgid "Liquidation threshold"
 msgstr "Umbral de liquidación"
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "{0} of {1} registered providers are skipped for {2} / {3}."
-msgstr "Se omiten {0} de {1} proveedores registrados para {2} / {3}."
-
 #: src/components/infoTooltips/SpkAirdropTooltip.tsx
 msgid "This asset is eligible for SPK incentive program. Aave Labs does not guarantee the program and accepts no liability."
 msgstr "Este activo es elegible para el programa de incentivos SPK. Aave Labs no garantiza el programa y no acepta ninguna responsabilidad."
@@ -2265,10 +2248,6 @@ msgstr "Cantidad que aceptas"
 #: src/components/transactions/LiquidityMandate/LiquidityMandateModalContent.tsx
 msgid "You are funding selected assets only, so the pooled budget is not spent. This sets it without changing that — use \"Collateral mode\" to switch."
 msgstr "Solo estás financiando los activos seleccionados, así que el presupuesto común no se gasta. Esto lo establece sin cambiar eso; usa \"Modo de garantía\" para cambiarlo."
-
-#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
-msgid "using {backstopPositionsUsed} backstop positions"
-msgstr "usando {backstopPositionsUsed} posiciones de respaldo"
 
 #: src/modules/bridge/BridgeTransactionListItem.tsx
 msgid "View TX"
@@ -2552,10 +2531,6 @@ msgstr "Mostrar activos con balance pequeño"
 msgid "Asset has been successfully sent to CCIP contract. You can check the status of the transactions below"
 msgstr "El activo se ha enviado correctamente al contrato de CCIP. Puedes consultar el estado de las transacciones abajo"
 
-#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
-msgid "Liquidatable debt"
-msgstr "Deuda liquidable"
-
 #: pages/500.page.tsx
 msgid "Reload the page"
 msgstr "Recarga la página"
@@ -2592,13 +2567,8 @@ msgstr "Ahora mismo ningún proveedor de liquidez puede financiar esta liquidaci
 msgid "Search token"
 msgstr "Buscar token"
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "No per-liquidation limit set for {debtSymbol}. The router reads an unset limit as zero, so this provider funds nothing until one is set."
-msgstr "No hay límite por liquidación para {debtSymbol}. El router interpreta un límite sin establecer como cero, así que este proveedor no financia nada hasta que se establezca uno."
-
 #: src/libs/reental/sharedRouter/useMandateActivity.ts
 #: src/modules/liquidations/LiquidationsPositionOverview.tsx
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
 msgid "Paused"
 msgstr "Pausado"
 
@@ -2785,10 +2755,6 @@ msgstr "Garantías aceptadas"
 msgid "Execute {0} liquidations"
 msgstr "Ejecutar {0} liquidaciones"
 
-#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
-msgid "HF above 1"
-msgstr "FS superior a 1"
-
 #: src/components/transactions/FlowCommons/Error.tsx
 msgid "Copy error text"
 msgstr "Copiar el texto del error"
@@ -2958,7 +2924,6 @@ msgid "Remaining"
 msgstr "Restante"
 
 #: src/libs/reental/sharedRouter/useMandateActivity.ts
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
 msgid "Recipient not whitelisted"
 msgstr "Destinatario fuera de la lista blanca"
 
@@ -3064,7 +3029,6 @@ msgid "Back to markets"
 msgstr "Volver a mercados"
 
 #: src/libs/reental/sharedRouter/useMandateActivity.ts
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
 msgid "No capacity"
 msgstr "Sin capacidad"
 
@@ -3128,6 +3092,10 @@ msgstr "Direcciones"
 #: src/components/infoTooltips/NetworkCostTooltip.tsx
 msgid "Network costs"
 msgstr "Costes de red"
+
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "Provide liquidity to liquidate {0} positions when they turn unhealthy, and earn the supply rate in the meantime."
+msgstr "Aporta liquidez para liquidar posiciones de {0} cuando dejen de estar sanas, y gana la tasa de suministro mientras tanto."
 
 #: src/ui-config/errorMapping.tsx
 msgid "The requested amount is greater than the max loan size in stable rate mode"
@@ -3216,7 +3184,6 @@ msgid "Something went wrong fetching bridge message, please try again later."
 msgstr "Algo salió mal al obtener el mensaje del bridge, inténtalo de nuevo más tarde."
 
 #: src/libs/reental/sharedRouter/useMandateActivity.ts
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
 msgid "No budget for this collateral"
 msgstr "Sin presupuesto para esta garantía"
 
@@ -3339,6 +3306,10 @@ msgstr "Token de deuda de Aave"
 msgid "Top 10 addresses"
 msgstr "Top 10 direcciones"
 
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "incl. <0/> bonus"
+msgstr "incl. <0/> de bonificación"
+
 #: src/ui-config/errorMapping.tsx
 msgid "Action requires an active reserve"
 msgstr "La acción requiere una reserva activa"
@@ -3391,6 +3362,10 @@ msgstr "Disponible en"
 #: src/modules/liquidations/LiquidationsSetup.tsx
 msgid "No liquidation router is configured for this market."
 msgstr "No hay ningún router de liquidación configurado para este mercado."
+
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "Your take if liquidated"
+msgstr "Tu ganancia si se liquida"
 
 #: src/modules/analytics/RiskParameters.tsx
 msgid "Show assets"
@@ -3605,10 +3580,6 @@ msgstr "Aprobar tus aTokens de {0} es lo que te activa. Sin autorización, una l
 msgid "Your mandate is paused — switch participation back on."
 msgstr "Tu mandato está en pausa: vuelve a activar tu participación."
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "The recipient is not approved to hold {collateralSymbol}. Reental has to whitelist it."
-msgstr "El destinatario no está autorizado a mantener {collateralSymbol}. Reental tiene que añadirlo a la lista blanca."
-
 #: src/modules/analytics/PositionsList.tsx
 msgid "Only liquidatable"
 msgstr "Solo liquidables"
@@ -3763,10 +3734,6 @@ msgstr "El uso de garantías está limitado debido al Isolation mode."
 msgid "No bridge route is available for this amount right now."
 msgstr "Ahora mismo no hay ruta de bridge disponible para este importe."
 
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "No budget covers {collateralSymbol}. The provider must fund it."
-msgstr "Ningún presupuesto cubre {collateralSymbol}. El proveedor debe financiarlo."
-
 #: src/modules/liquidations/lists/LiquidationCollateralList/LiquidationCollateralList.tsx
 msgid "Cap how much of this asset you are willing to receive from liquidations, or accept it without limit."
 msgstr "Limita cuánto de este activo estás dispuesto a recibir de las liquidaciones, o acéptalo sin límite."
@@ -3913,10 +3880,6 @@ msgstr "Mostrar métricas"
 #: src/modules/umbrella/UmbrellaModalContent.tsx
 msgid "You can not stake this amount because it will cause collateral call"
 msgstr "No puedes stakear esta cantidad porque provocaría una llamada de margen"
-
-#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
-msgid "depositors"
-msgstr "depositantes"
 
 #: src/components/transactions/SavingsGho/SavingsGhoDepositActions.tsx
 #: src/modules/reserve-overview/Gho/SavingsGho.tsx
@@ -4193,6 +4156,10 @@ msgstr "Stakear este activo genera el rendimiento de suministro del activo subya
 msgid "Stable interest rate will <0>stay the same</0> for the duration of your loan. Recommended for long-term loan periods and for users who prefer predictability."
 msgstr "La tasa de interés estable <0>permanecerá igual</0> durante la duración de su préstamo. Está recomendado para los períodos de préstamo a largo plazo y para los usuarios que prefieren la previsibilidad."
 
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "Available to liquidate"
+msgstr "Disponible para liquidar"
+
 #: src/modules/sGho/SGhoDepositPanel.tsx
 #: src/modules/staking/GhoStakingPanel.tsx
 #: src/modules/staking/StakingPanel.tsx
@@ -4401,10 +4368,6 @@ msgstr "Por favor, conecta tu cartera para ver tus suministros, préstamos y pos
 #: src/ui-config/errorMapping.tsx
 msgid "Invalid expiration"
 msgstr "Expiración inválida"
-
-#: src/modules/liquidations/matching/BackstopDiagnostics.tsx
-msgid "This provider has not registered on the router."
-msgstr "Este proveedor no se ha registrado en el router."
 
 #: src/modules/umbrella/AvailableToClaimItem.tsx
 msgid "Rewards available to claim"
@@ -4940,6 +4903,10 @@ msgstr "Pagar con"
 msgid "Learn more about risks involved"
 msgstr "Aprende más sobre los riesgos involucrados"
 
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "No liquidity is funding {0} / {1} right now, so these positions can't be matched yet."
+msgstr "Ahora mismo no hay liquidez financiando {0} / {1}, así que estas posiciones aún no se pueden emparejar."
+
 #: src/components/FaucetButton.tsx
 #: src/modules/faucet/FaucetTopPanel.tsx
 msgid "{0} Faucet"
@@ -5054,7 +5021,6 @@ msgid "Back home"
 msgstr "Volver al inicio"
 
 #: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
-#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
 msgid "Matchable now"
 msgstr "Emparejable ahora"
 
@@ -5087,6 +5053,10 @@ msgstr "Suministrando {symbol}"
 #: src/ui-config/errorMapping.tsx
 msgid "Action cannot be performed because the reserve is frozen"
 msgstr "No se puede realizar la acción porque la reserva está congelada"
+
+#: src/modules/liquidations/matching/LiquidationsMatchingBook.tsx
+msgid "If this position turns unhealthy, you repay its {0} debt and are paid in {1} — your repayment back plus a {2}% bonus. You keep {3}% of that bonus; the rest goes to the protocol."
+msgstr "Si esta posición deja de estar sana, pagas su deuda en {0} y cobras en {1}: recuperas lo que pagaste más una bonificación del {2}%. Te quedas con el {3}% de esa bonificación; el resto va al protocolo."
 
 #: src/modules/umbrella/StakeAssets/StakeAssetName.tsx
 msgid "Excludes variable supply APY"
