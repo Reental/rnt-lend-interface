@@ -42,6 +42,8 @@ export const permitByChainAndToken: {
 
   [ChainId.polygon]: {
     '0x4e3decbb3645551b8a19f0ea1678079fcb33fb4c': true,
+    // Monerium EURe v2 (RNT Lend). EIP-712 domain checked on chain: name() "Monerium EURe", version "1".
+    '0xe0aea583266584dafbb3f9c3211d5588c73fea8d': true,
   },
   [ChainId.avalanche]: {
     '0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7': true,

@@ -21,6 +21,9 @@ import { useRootStore } from 'src/store/root';
 import { FaucetItemLoader } from './FaucetItemLoader';
 import { FaucetMobileItemLoader } from './FaucetMobileItemLoader';
 
+// Reserves the Aave testnet faucet cannot mint. Monerium sandbox EURe (Sepolia) is only issued by Monerium.
+const NON_FAUCET_ASSETS = new Set(['0x67b34b93ac295c985e856e5b8a20d83026b580eb']);
+
 export default function FaucetAssetsList() {
   const { reserves, loading } = useAppDataContext();
   const { openFaucet } = useModalContext();
@@ -34,7 +37,11 @@ export default function FaucetAssetsList() {
 
   const listData = reserves
     .filter(
-      (reserve) => !reserve.isWrappedBaseAsset && !reserve.isFrozen && reserve.symbol !== 'GHO'
+      (reserve) =>
+        !reserve.isWrappedBaseAsset &&
+        !reserve.isFrozen &&
+        reserve.symbol !== 'GHO' &&
+        !NON_FAUCET_ASSETS.has(reserve.underlyingAsset.toLowerCase())
     )
     .map((reserve) => {
       const walletBalance = valueToBigNumber(
