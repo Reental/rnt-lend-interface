@@ -16,7 +16,7 @@ Esta página describe la **arquitectura de gestión de riesgo y el marco de liqu
 - Incentivos económicos para **liquidadores sin permisos**.
 - Sólida **diversificación de prestatarios y colateral**.
 - Una **capa de liquidez P2P** secundaria que permite salidas de colateral.
-- Préstamos y liquidaciones liquidados en **múltiples stablecoins** — USDT · USDC.
+- Préstamos y liquidaciones liquidados en **múltiples stablecoins** — USDT · USDC · EURe.
 
 Actualmente, el protocolo presenta una **actividad de liquidación muy baja**, con solo dos liquidaciones menores registradas — ambas absorbidas de inmediato por la demanda del mercado de nuevos inversores. Ningún prestatario representa una exposición sistémica material, y ningún activo tiene más del 50% de su oferta utilizada como colateral.
 
@@ -31,18 +31,18 @@ RNT Lend adopta un **modelo de sobrecolateralización conservador**, construido 
 
 ## 3. Parámetros de Riesgo
 
-Actualmente el protocolo aplica los siguientes parámetros de riesgo a todos los activos soportados.
+Actualmente el protocolo aplica los siguientes parámetros de riesgo a todos los activos de colateral soportados.
 
 | Parámetro | Valor | Descripción |
 | --- | --- | --- |
 | Loan-to-Value máximo (LTV) | 75% | Capacidad máxima de endeudamiento respecto al valor del colateral |
 | Umbral de Liquidación | 80% | Las posiciones de préstamo pasan a ser elegibles para liquidación |
 | Bonus de Liquidación | 10% | Descuento otorgado a los liquidadores |
-| Activos prestables / de Liquidación | USDT · USDC | Stablecoins usadas para pedir prestado contra el colateral y para repagar la deuda durante la liquidación |
+| Activos prestables / de Liquidación | USDT · USDC · EURe | Stablecoins usadas para pedir prestado contra el colateral y para repagar la deuda durante la liquidación. EURe (euro de Monerium) se valora con el feed EUR/USD de Chainlink y no cuenta como colateral |
 
 ### Ciclo de Vida del Préstamo
 
-Un usuario deposita activos inmobiliarios tokenizados como colateral y pide prestado hasta el LTV definido en **USDT o USDC**. Si la relación deuda-colateral alcanza el umbral de liquidación, la posición pasa a ser liquidable y un liquidador puede repagar la deuda para recibir colateral con el bonus. Este margen entre la capacidad de endeudamiento y el umbral de liquidación reduce la frecuencia de liquidaciones manteniendo una protección de riesgo robusta.
+Un usuario deposita activos inmobiliarios tokenizados como colateral y pide prestado hasta el LTV definido en **USDT, USDC o EURe**. Si la relación deuda-colateral alcanza el umbral de liquidación, la posición pasa a ser liquidable y un liquidador puede repagar la deuda para recibir colateral con el bonus. Este margen entre la capacidad de endeudamiento y el umbral de liquidación reduce la frecuencia de liquidaciones manteniendo una protección de riesgo robusta.
 
 ### Health Factor
 
@@ -68,7 +68,7 @@ En cualquier momento los prestatarios pueden añadir colateral o repagar deuda. 
 
 ## 4. Mecánica de Liquidación
 
-Una vez superado el umbral, la posición pasa a ser elegible para liquidación. Un liquidador repaga parte o la totalidad de la deuda pendiente — en **USDT o USDC** — y recibe colateral con un **bonus de liquidación del 10%**.
+Una vez superado el umbral, la posición pasa a ser elegible para liquidación. Un liquidador repaga parte o la totalidad de la deuda pendiente — en **USDT, USDC o EURe** — y recibe colateral con un **bonus de liquidación del 10%**.
 
 ### Ejemplo Numérico
 

@@ -16,7 +16,7 @@ This page outlines the **risk management architecture and liquidation framework*
 - Economic incentives for **permissionless liquidators**.
 - Strong **borrower and collateral diversification**.
 - A secondary **P2P liquidity layer** enabling collateral exits.
-- Borrowing and liquidations settled in **multiple stablecoins** — USDT · USDC.
+- Borrowing and liquidations settled in **multiple stablecoins** — USDT · USDC · EURe.
 
 At present, the protocol exhibits **very low liquidation activity**, with only two minor liquidations recorded — both immediately absorbed by market demand from new investors. No single borrower represents material systemic exposure, and no asset has more than 50% of its supply used as collateral.
 
@@ -31,18 +31,18 @@ RNT Lend adopts a **conservative overcollateralization model**, built on the Aav
 
 ## 3. Risk Parameters
 
-The protocol currently applies the following risk parameters to all supported assets.
+The protocol currently applies the following risk parameters to all supported collateral assets.
 
 | Parameter | Value | Description |
 | --- | --- | --- |
 | Maximum Loan-to-Value (LTV) | 75% | Maximum borrowing capacity relative to collateral value |
 | Liquidation Threshold | 80% | Borrow positions become eligible for liquidation |
 | Liquidation Bonus | 10% | Discount granted to liquidators |
-| Borrowable / Liquidation Assets | USDT · USDC | Stablecoins used to borrow against collateral and to repay debt during liquidation |
+| Borrowable / Liquidation Assets | USDT · USDC · EURe | Stablecoins used to borrow against collateral and to repay debt during liquidation. EURe (Monerium euro) is priced with the Chainlink EUR/USD feed and does not count as collateral |
 
 ### Borrowing Lifecycle
 
-A user deposits tokenized real-estate assets as collateral and borrows up to the defined LTV in **USDT or USDC**. If the debt-to-collateral ratio reaches the liquidation threshold, the position becomes liquidatable, and a liquidator may repay the debt to receive collateral with the bonus. This buffer between borrowing capacity and the liquidation threshold reduces liquidation frequency while maintaining robust risk protection.
+A user deposits tokenized real-estate assets as collateral and borrows up to the defined LTV in **USDT, USDC or EURe**. If the debt-to-collateral ratio reaches the liquidation threshold, the position becomes liquidatable, and a liquidator may repay the debt to receive collateral with the bonus. This buffer between borrowing capacity and the liquidation threshold reduces liquidation frequency while maintaining robust risk protection.
 
 ### Health Factor
 
@@ -68,7 +68,7 @@ At any point borrowers may add collateral or repay debt. The liquidation mechani
 
 ## 4. Liquidation Mechanics
 
-Once the threshold is exceeded, the position becomes eligible for liquidation. A liquidator repays part or all of the outstanding debt — in **USDT or USDC** — and receives collateral with a **10% liquidation bonus**.
+Once the threshold is exceeded, the position becomes eligible for liquidation. A liquidator repays part or all of the outstanding debt — in **USDT, USDC or EURe** — and receives collateral with a **10% liquidation bonus**.
 
 ### Numerical Example
 

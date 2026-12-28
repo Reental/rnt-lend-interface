@@ -21,6 +21,10 @@ import { useRootStore } from 'src/store/root';
 import { FaucetItemLoader } from './FaucetItemLoader';
 import { FaucetMobileItemLoader } from './FaucetMobileItemLoader';
 
+// Reserves the Aave testnet faucet cannot mint. INT mock EURe (Sepolia) is minted with its own open
+// mint(to, amount) (reental-lending-contracts src/mocks/MockEURe.sol), not through the Aave faucet.
+const NON_FAUCET_ASSETS = new Set(['0xe5f1398ab9ed2e80a083b4bb054f419f32c43c97']);
+
 export default function FaucetAssetsList() {
   const { reserves, loading } = useAppDataContext();
   const { openFaucet } = useModalContext();
@@ -34,7 +38,11 @@ export default function FaucetAssetsList() {
 
   const listData = reserves
     .filter(
-      (reserve) => !reserve.isWrappedBaseAsset && !reserve.isFrozen && reserve.symbol !== 'GHO'
+      (reserve) =>
+        !reserve.isWrappedBaseAsset &&
+        !reserve.isFrozen &&
+        reserve.symbol !== 'GHO' &&
+        !NON_FAUCET_ASSETS.has(reserve.underlyingAsset.toLowerCase())
     )
     .map((reserve) => {
       const walletBalance = valueToBigNumber(
