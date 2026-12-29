@@ -2,13 +2,23 @@ import { CheckIcon } from '@heroicons/react/solid';
 import { Trans } from '@lingui/macro';
 import { Box, BoxProps, Button, CircularProgress, SvgIcon, Typography } from '@mui/material';
 import { ReactNode } from 'react';
-import { TxStateType, useModalContext } from 'src/hooks/useModal';
+import { ModalType, TxStateType, useModalContext } from 'src/hooks/useModal';
 import { useWeb3Context } from 'src/libs/hooks/useWeb3Context';
+import { useTwoFAGate } from 'src/libs/reental/ReentalDataProvider';
 import { TrackEventProps } from 'src/store/analyticsSlice';
 import { TxAction } from 'src/ui-config/errorMapping';
 
 import { ApprovalTooltip } from '../infoTooltips/ApprovalTooltip';
 // import { RightHelperText } from './FlowCommons/RightHelperText';
+
+// Operations the contracts allow without an open 2FA time window, so the UI has to stop them.
+// Supplying Reental tokens is already enforced on-chain and Repay only reduces risk.
+const MODALS_REQUIRING_2FA = [
+  ModalType.Borrow,
+  ModalType.Withdraw,
+  ModalType.CollateralChange,
+  ModalType.Emode,
+];
 
 interface TxActionsWrapperProps extends BoxProps {
   actionInProgressText: ReactNode;
@@ -51,14 +61,18 @@ export const TxActionsWrapper = ({
   requiresApprovalReset,
   sx,
   symbol,
-  blocked,
+  blocked: blockedByParent,
   fetchingData = false,
   errorParams,
   tryPermit,
   event,
   ...rest
 }: TxActionsWrapperProps) => {
-  const { txError } = useModalContext();
+  const { txError, type } = useModalContext();
+  const twoFAGate = useTwoFAGate();
+  const blockedByTwoFA =
+    twoFAGate.blocked && type !== undefined && MODALS_REQUIRING_2FA.includes(type);
+  const blocked = blockedByParent || blockedByTwoFA;
   const { readOnlyModeAddress } = useWeb3Context();
   const hasApprovalError =
     requiresApproval && txError?.txAction === TxAction.APPROVAL && txError?.actionBlocked;
@@ -174,6 +188,15 @@ export const TxActionsWrapper = ({
         {loading && <CircularProgress color="inherit" size="16px" sx={{ mr: 2 }} />}
         {content}
       </Button>
+      {blockedByTwoFA && !mainTxState.loading && (
+        <Typography variant="helperText" color="warning.main" sx={{ textAlign: 'center', mt: 2 }}>
+          {twoFAGate.state === 'checking' ? (
+            <Trans>Verifying your time window...</Trans>
+          ) : (
+            <Trans>Open your time window on app.reental.co to continue.</Trans>
+          )}
+        </Typography>
+      )}
       {readOnlyModeAddress && (
         <Typography variant="helperText" color="warning.main" sx={{ textAlign: 'center', mt: 2 }}>
           <Trans>Read-only mode. Connect to a wallet to perform transactions.</Trans>

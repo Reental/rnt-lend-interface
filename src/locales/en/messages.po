@@ -565,6 +565,10 @@ msgstr "For swapping safety module assets please unstake your position <0>here</
 msgid "Signing..."
 msgstr "Signing..."
 
+#: src/components/transactions/TxActionsWrapper.tsx
+msgid "Open your time window on app.reental.co to continue."
+msgstr "Open your time window on app.reental.co to continue."
+
 #: src/components/infoTooltips/SwapFeeTooltip.tsx
 msgid "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
 msgstr "Fees help support the user experience and security of the Aave application. <0>Learn more.</0>"
@@ -713,6 +717,10 @@ msgstr "Markets"
 #: src/modules/governance/ProposalListHeader.tsx
 msgid "Proposals"
 msgstr "Proposals"
+
+#: src/components/Reental/TwoFABanner/TwoFABanner.tsx
+msgid "Retry"
+msgstr "Retry"
 
 #: pages/500.page.tsx
 msgid "Copy error message"
@@ -3470,6 +3478,10 @@ msgstr "(collateral × liquidation threshold) ÷ debt. Only the liquidation-thre
 msgid "Voted NAY"
 msgstr "Voted NAY"
 
+#: src/components/transactions/TxActionsWrapper.tsx
+msgid "Verifying your time window..."
+msgstr "Verifying your time window..."
+
 #: src/modules/liquidations/matching/LiquidationsExecuteModal.tsx
 msgid "Total to repay"
 msgstr "Total to repay"
@@ -3759,6 +3771,10 @@ msgstr "Cooling down"
 #: src/components/transactions/Warnings/AAVEWarning.tsx
 msgid "Supplying your"
 msgstr "Supplying your"
+
+#: src/components/Reental/TwoFABanner/TwoFABanner.tsx
+msgid "We could not verify your time window. Please try again."
+msgstr "We could not verify your time window. Please try again."
 
 #: src/components/infoTooltips/FixedAPYTooltip.tsx
 msgid "Interest rate that is determined by Aave Governance. This rate may be changed over time depending on the need for the GHO supply to contract/expand. <0>Learn more</0>"

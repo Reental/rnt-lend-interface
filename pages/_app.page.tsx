@@ -167,24 +167,25 @@ export default function MyApp(props: MyAppProps) {
                           <SharedDependenciesProvider>
                             <AppDataProvider>
                               <GasStationProvider>
+                                {/* The modals need it too: their actions read the 2FA time window */}
                                 <ReentalDataProvider>
                                   {getLayout(<Component {...pageProps} />)}
+                                  <SupplyModal />
+                                  <LiquidateModal />
+                                  <LiquidityMandateModal />
+                                  <WithdrawModal />
+                                  <BorrowModal />
+                                  <RepayModal />
+                                  <CollateralChangeModal />
+                                  <DebtSwitchModal />
+                                  <ClaimRewardsModal />
+                                  <EmodeModal />
+                                  <FaucetModal />
+                                  <TransactionEventHandler />
+                                  <StakingMigrateModal />
+                                  <BridgeModal />
+                                  <ReadOnlyModal />
                                 </ReentalDataProvider>
-                                <SupplyModal />
-                                <LiquidateModal />
-                                <LiquidityMandateModal />
-                                <WithdrawModal />
-                                <BorrowModal />
-                                <RepayModal />
-                                <CollateralChangeModal />
-                                <DebtSwitchModal />
-                                <ClaimRewardsModal />
-                                <EmodeModal />
-                                <FaucetModal />
-                                <TransactionEventHandler />
-                                <StakingMigrateModal />
-                                <BridgeModal />
-                                <ReadOnlyModal />
                               </GasStationProvider>
                             </AppDataProvider>
                           </SharedDependenciesProvider>

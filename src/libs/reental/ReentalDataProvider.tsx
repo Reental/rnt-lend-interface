@@ -1,5 +1,13 @@
 import { Box } from '@mui/material';
-import React, { PropsWithChildren, ReactNode, useContext, useEffect, useMemo, useRef } from 'react';
+import React, {
+  PropsWithChildren,
+  ReactNode,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import { TwoFABanner } from 'src/components/Reental/TwoFABanner/TwoFABanner';
 import { TwoFACountdown } from 'src/components/Reental/TwoFACoundown/TwoFACountdown';
 import { useAppDataContext } from 'src/hooks/app-data-provider/useAppDataProvider';
@@ -22,6 +30,7 @@ const defaultState = {
     },
   },
   loading: false,
+  error: false,
   fetchGlobal2FA: () => Promise.resolve({}),
 };
 
@@ -30,7 +39,7 @@ const defaultState = {
 const BYPASS_2FA = process.env.NEXT_PUBLIC_BYPASS_2FA === 'true';
 const BYPASSED_WINDOW_MS = 24 * 60 * 60 * 1000;
 
-const ReentalDataContext = React.createContext<typeof defaultState>(defaultState);
+const ReentalDataContext = React.createContext<typeof defaultState | null>(null);
 
 export const ReentalDataProvider: React.FC<PropsWithChildren> = ({ children }) => {
   const [, currentAccount, , currentMarketData] = useRootStore(
@@ -52,6 +61,7 @@ export const ReentalDataProvider: React.FC<PropsWithChildren> = ({ children }) =
     refetch: refetchGlobal2FA,
     dataUpdatedAt,
     isLoading,
+    errorUpdateCount,
   } = use2FA({
     url: currentMarketData.reentalPonderUrl,
     chainId: currentMarketData.chainId,
@@ -59,6 +69,24 @@ export const ReentalDataProvider: React.FC<PropsWithChildren> = ({ children }) =
     user: currentAccount,
     enabled: twoFARequired,
   });
+
+  // Never had an answer and at least one request failed. Stays true while retrying.
+  const hasError = twoFARequired && !global2FAData && errorUpdateCount > 0;
+
+  // Closes the window on the clock, even if the refetch fails or never happens
+  const expiresAtSeconds = global2FAData?.twoFaAccount?.expiresAt;
+  const [expiredAt, setExpiredAt] = useState(0);
+
+  useEffect(() => {
+    if (!expiresAtSeconds) return;
+    const msLeft = expiresAtSeconds * 1000 - Date.now();
+    if (msLeft <= 0) return;
+    const timeout = setTimeout(() => {
+      setExpiredAt(expiresAtSeconds);
+      refetchGlobal2FA();
+    }, msLeft + 50);
+    return () => clearTimeout(timeout);
+  }, [expiresAtSeconds, refetchGlobal2FA]);
 
   const value = useMemo(() => {
     if (BYPASS_2FA) {
@@ -71,6 +99,7 @@ export const ReentalDataProvider: React.FC<PropsWithChildren> = ({ children }) =
           },
         },
         loading: false,
+        error: false,
         fetchGlobal2FA: refetchGlobal2FA,
       };
     }
@@ -97,28 +126,43 @@ export const ReentalDataProvider: React.FC<PropsWithChildren> = ({ children }) =
           : { ...defaultState.twoFA.global, status: true },
       },
       loading: twoFARequired && isLoading,
+      error: hasError,
       fetchGlobal2FA: refetchGlobal2FA,
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dataUpdatedAt, global2FAData, refetchGlobal2FA, twoFARequired, isLoading]);
+  }, [
+    dataUpdatedAt,
+    global2FAData,
+    refetchGlobal2FA,
+    twoFARequired,
+    isLoading,
+    hasError,
+    expiredAt,
+  ]);
 
   return <ReentalDataContext.Provider value={value}>{children}</ReentalDataContext.Provider>;
 };
 
-export const useReentalDataContext = () => useContext(ReentalDataContext);
+export const useReentalDataContext = () => {
+  const context = useContext(ReentalDataContext);
+  // A default value here would read as a closed window and silently block every consumer
+  if (!context) throw new Error('useReentalDataContext must be used within ReentalDataProvider');
+  return context;
+};
+
+export type TwoFAGateState = 'notRequired' | 'open' | 'checking' | 'error' | 'closed';
 
 /**
- * Gates the action area of a market page (dashboard lists, market assets, reserve actions) on
- * the Reental 2FA time window. While the window is open it shows the floating countdown; once it
- * expires only the wrapped section is blocked, so the market selector and stats stay usable.
- * App-wide pages like Bridge never render it.
+ * Single source of truth for the 2FA time window. Fails closed: with a connected wallet on a 2FA
+ * market, anything short of a confirmed open window blocks while the user may hold collateral.
  */
-export const MarketTwoFAGate = ({ children }: { children: ReactNode }) => {
-  const currentMarketData = useRootStore((store) => store.currentMarketData);
-  const { walletBalances } = useWalletBalances(currentMarketData);
-  const { reserves, userReserves } = useAppDataContext();
-  const { twoFA, loading, fetchGlobal2FA } = useReentalDataContext();
-  const contentRef = useRef<HTMLDivElement>(null);
+export const useTwoFAGate = () => {
+  const [account, currentMarketData] = useRootStore(
+    useShallow((store) => [store.account, store.currentMarketData])
+  );
+  const { walletBalances, loading: balancesLoading } = useWalletBalances(currentMarketData);
+  const { reserves, userReserves, loading: appDataLoading } = useAppDataContext();
+  const { twoFA, loading, error, fetchGlobal2FA } = useReentalDataContext();
 
   const hasCollateral = reserves.some((reserve) => {
     const hasBalance =
@@ -131,9 +175,38 @@ export const MarketTwoFAGate = ({ children }: { children: ReactNode }) => {
     return (hasBalance || hasReserve) && reserve.usageAsCollateralEnabled;
   });
 
-  const required = !!isFeatureEnabled.twoFA(currentMarketData) && hasCollateral;
-  const windowOpen = twoFA.global.status;
-  const blocked = required && !loading && !windowOpen;
+  const collateralUnknown = balancesLoading || appDataLoading;
+  const required =
+    !!isFeatureEnabled.twoFA(currentMarketData) &&
+    !!account &&
+    (collateralUnknown || hasCollateral);
+
+  const getState = (): TwoFAGateState => {
+    if (!required) return 'notRequired';
+    if (twoFA.global.status) return 'open';
+    if (collateralUnknown) return 'checking';
+    if (error) return 'error';
+    return loading ? 'checking' : 'closed';
+  };
+  const state = getState();
+
+  return {
+    state,
+    blocked: state === 'checking' || state === 'error' || state === 'closed',
+    window: twoFA.global,
+    refetch: fetchGlobal2FA,
+  };
+};
+
+/**
+ * Gates the action area of a market page (dashboard lists, market assets, reserve actions) on
+ * the Reental 2FA time window. While the window is open it shows the floating countdown; once it
+ * expires only the wrapped section is blocked, so the market selector and stats stay usable.
+ * App-wide pages like Bridge never render it.
+ */
+export const MarketTwoFAGate = ({ children }: { children: ReactNode }) => {
+  const { state, blocked, window: twoFAWindow, refetch } = useTwoFAGate();
+  const contentRef = useRef<HTMLDivElement>(null);
 
   // `inert` keeps keyboard focus and screen readers out of the blocked section
   useEffect(() => {
@@ -145,11 +218,11 @@ export const MarketTwoFAGate = ({ children }: { children: ReactNode }) => {
 
   return (
     <Box sx={{ position: 'relative' }}>
-      {required && windowOpen && (
+      {state === 'open' && (
         <TwoFACountdown
-          windowTime={twoFA.global.windowTime}
-          expirationDate={twoFA.global.expiresAt}
-          fetchOnEnd={fetchGlobal2FA}
+          windowTime={twoFAWindow.windowTime}
+          expirationDate={twoFAWindow.expiresAt}
+          fetchOnEnd={refetch}
         />
       )}
       <Box
@@ -163,7 +236,8 @@ export const MarketTwoFAGate = ({ children }: { children: ReactNode }) => {
       >
         {children}
       </Box>
-      {blocked && <TwoFABanner />}
+      {state === 'closed' && <TwoFABanner />}
+      {state === 'error' && <TwoFABanner onRetry={() => refetch()} />}
     </Box>
   );
 };

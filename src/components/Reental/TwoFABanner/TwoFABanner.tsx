@@ -36,7 +36,8 @@ const WarningIcon = () => {
   );
 };
 
-export const TwoFABanner = () => {
+/** `onRetry` switches to the variant shown when the time window could not be verified */
+export const TwoFABanner = ({ onRetry }: { onRetry?: () => void }) => {
   const theme = useTheme();
 
   return (
@@ -55,32 +56,44 @@ export const TwoFABanner = () => {
             className={styles.contentText}
             sx={{ color: theme.palette.text.primary }}
           >
-            <Trans>
-              In order to perform operations with your real estate tokens, you must first open your
-              time window on the app.reental.co platform
-            </Trans>
+            {onRetry ? (
+              <Trans>We could not verify your time window. Please try again.</Trans>
+            ) : (
+              <Trans>
+                In order to perform operations with your real estate tokens, you must first open
+                your time window on the app.reental.co platform
+              </Trans>
+            )}
           </Box>
-          <div className={styles.contentButtons}>
-            <button
-              className={styles.contentButton}
-              onClick={() => window.open('https://app.reental.co/dashboard/rnt', '_blank')}
-            >
-              <Trans>Go to Reental</Trans>
-            </button>
+          {onRetry ? (
+            <div className={styles.contentButtons}>
+              <button className={styles.contentButton} onClick={onRetry}>
+                <Trans>Retry</Trans>
+              </button>
+            </div>
+          ) : (
+            <div className={styles.contentButtons}>
+              <button
+                className={styles.contentButton}
+                onClick={() => window.open('https://app.reental.co/dashboard/rnt', '_blank')}
+              >
+                <Trans>Go to Reental</Trans>
+              </button>
 
-            <Box
-              className={styles.linkButton}
-              sx={{ color: theme.palette.text.highlight }}
-              onClick={() =>
-                window.open(
-                  'https://www.reental.co/ayuda/guia-de-acceso-temporal-y-activacion-de-la-ventana-de-tiempo-en-reenlever',
-                  '_blank'
-                )
-              }
-            >
-              <Trans>What is the time window?</Trans>
-            </Box>
-          </div>
+              <Box
+                className={styles.linkButton}
+                sx={{ color: theme.palette.text.highlight }}
+                onClick={() =>
+                  window.open(
+                    'https://www.reental.co/ayuda/guia-de-acceso-temporal-y-activacion-de-la-ventana-de-tiempo-en-reenlever',
+                    '_blank'
+                  )
+                }
+              >
+                <Trans>What is the time window?</Trans>
+              </Box>
+            </div>
+          )}
         </div>
       </Box>
     </div>
