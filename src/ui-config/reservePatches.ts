@@ -278,6 +278,18 @@ export function fetchIconSymbolAndName({
       name: 'Function Bitcoin',
       symbol: 'FBTC',
     },
+    // RNT Lend Sepolia lists two EURe reserves. The Monerium sandbox EURe is the one INT uses; the INT
+    // mock (open mint) stays listed but is shown apart so the two rows are not confused.
+    '0x67b34b93ac295c985e856e5b8a20d83026b580eb': {
+      iconSymbol: 'EURe',
+      name: 'Monerium EURe',
+      symbol: 'EURe',
+    },
+    '0xe5f1398ab9ed2e80a083b4bb054f419f32c43c97': {
+      iconSymbol: 'EURe',
+      name: 'EURe INT mock',
+      symbol: 'EURe-mock',
+    },
   };
 
   const lowerUnderlyingAsset = underlyingAsset.toLowerCase();
